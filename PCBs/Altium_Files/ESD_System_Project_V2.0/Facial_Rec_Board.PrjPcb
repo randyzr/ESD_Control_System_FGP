@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Facial_Rec_Board\FRB2_Schematic\Schematic.schdoc
+UniqueId=8F372E51-039D-433C-9026-39526F932929
+
+[Document2]
+DocumentPath=Facial_Rec_Board\FRB2p0.pcbdoc
+UniqueId=319D7640-20AE-4B02-A5CF-CBF56DC2514D

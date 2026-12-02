@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Base_Board\BB2_Schematic\Schematic.schdoc
+UniqueId=2F37A5CB-5F11-41D4-833F-B5045D9171F3
+
+[Document2]
+DocumentPath=Base_Board\BB2p0.pcbdoc
+UniqueId=2C108CAC-9095-4B97-B7EA-B4F47B58A8A7

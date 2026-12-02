@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Check_Calib_Board\CCB_Schematic\CCB.schdoc
+UniqueId=8087CA02-4FCA-41FE-A1AD-CCDB6F26B648
+
+[Document2]
+DocumentPath=Check_Calib_Board\CCB.pcbdoc
+UniqueId=9C10D1D1-C127-4EC6-B7AD-FFBB86215308

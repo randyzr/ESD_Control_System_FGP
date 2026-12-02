@@ -1,0 +1,169 @@
+ESD SYSTEM - ARDUINO IDE UPLOAD GUIDE
+=====================================
+
+IMPORTANT: ESP32 CORE VERSIONS
+==============================
+
+The controllers do not all use the same ESP32 Arduino core version:
+
+- MainController: esp32 by Espressif Systems version 3.3.11
+- SecondaryController: esp32 by Espressif Systems version 3.3.11
+- FacialController: esp32 by Espressif Systems version 3.0.7
+
+Arduino IDE uses the selected ESP32 package version globally. Check the version
+in Boards Manager before compiling each controller. A convenient order is:
+
+1. Upload MainController and SecondaryController with version 3.3.11.
+2. Change the ESP32 package to version 3.0.7.
+3. Upload FacialController.
+4. Change back to version 3.3.11 before the next MainController or
+   SecondaryController update.
+
+After changing the ESP32 package version, close and reopen the sketch if the
+Tools menu does not refresh correctly.
+
+
+1. MAINCONTROLLER / HMI 
+===============================
+
+Sketch:
+MainController.ino
+
+Required ESP32 package:
+esp32 by Espressif Systems, version 3.3.11
+
+Arduino IDE steps:
+
+1. Open Arduino IDE.
+2. Open MainController\MainController.ino.
+3. Open Tools > Board > Boards Manager.
+4. Find "esp32 by Espressif Systems" and select version 3.3.11.
+5. Select Tools > Board > esp32 > ESP32S3 Dev Module.
+6. Select Tools > PSRAM > OPI PSRAM.
+7. Select Tools > Port > COM12.
+8. Do not select an option that erases all flash.
+9. Click Verify and wait for a successful compilation.
+10. Click Upload and wait for the written data verification to complete.
+11. Open Tools > Serial Monitor and select 115200 baud.
+
+Expected startup messages include:
+
+Stored Users loaded: ... of 50.
+Administrators loaded: ... of 20.
+HMI SD card ready
+ESP-NOW receiver ready on channel 6.
+GT911 touch controller detected
+SHT31 detected
+
+Important MainController warning:
+
+Do not use Erase All Flash for an ordinary firmware update. Erasing the HMI
+flash deletes the Stored Users registry, Admin List, and saved system settings.
+The SD-card report is separate and is not validated by an ordinary flash upload.
+
+
+2. SECONDARYCONTROLLER / ESP32-C5 - COM10
+=========================================
+
+Sketch:
+SecondaryController.ino
+
+Required ESP32 package:
+esp32 by Espressif Systems, version 3.3.11
+
+Arduino IDE steps:
+
+1. Open SecondaryController\SecondaryController.ino.
+2. Confirm that Boards Manager is using esp32 version 3.3.11.
+3. Select Tools > Board > esp32 > ESP32-C5 Dev Module.
+4. Select Tools > Port > COM10.
+5. Leave the other board options at their normal/default values.
+6. Click Verify and wait for a successful compilation.
+7. Click Upload and wait for the written data verification to complete.
+8. Open Tools > Serial Monitor and select 115200 baud.
+
+Expected startup messages include:
+
+GM67 configured for host-triggered one-shot reading.
+DS3231 on SDA GPIO9 / SCL GPIO10: detected
+DS3231 stored time: ...
+Tester GPIO initial: LOW=... HIGH=... PASS=... START=...
+
+The SecondaryController controls the GM67 over UART1 at 9600 baud using:
+- ESP32-C5 TX GPIO23 to GM67 RX
+- ESP32-C5 RX GPIO24 to GM67 TX
+
+After uploading, verify physically that the GM67 remains off outside Badge
+Identification and turns on only after the user deliberately presses Scan Badge.
+
+
+3. FACIALCONTROLLER / CAMERA - COM9
+===================================
+
+Sketch:
+FacialController.ino
+
+Required ESP32 package:
+esp32 by Espressif Systems, version 3.0.7
+
+Required file in the same sketch folder:
+partitions.csv
+
+Arduino IDE steps:
+
+1. Open Tools > Board > Boards Manager.
+2. Find "esp32 by Espressif Systems" and select version 3.0.7.
+3. Open FacialController\FacialController.ino.
+4. Select Tools > Board > esp32 > ESP32S3 Dev Module.
+5. Select Tools > PSRAM > OPI PSRAM.
+6. Select Tools > Flash Mode > QIO.
+7. Select Tools > Partition Scheme > Custom.
+8. Select Tools > Port > COM9.
+9. Confirm that partitions.csv remains inside the FacialController folder.
+10. Do not select an option that erases all flash.
+11. Click Verify and wait for a successful compilation.
+12. Click Upload and wait for the written data verification to complete.
+13. Open Tools > Serial Monitor and select 115200 baud.
+
+Expected startup messages include:
+
+PSRAM detected: YES
+Camera initialized successfully.
+ESP-NOW camera sender ready on channel 6.
+Stored face IDs: ...
+Autonomous face recognition started.
+Camera ready in autonomous recognition mode
+
+Important FacialController warning:
+
+Do not use Erase All Flash for an ordinary firmware update. The camera stores
+facial templates in its flash partition. Use the HMI Factory Reset when users,
+administrators, reports, settings, and camera facial templates must be cleared
+and synchronized deliberately.
+
+
+UPLOAD VALIDATION CHECKLIST
+===========================
+
+For each controller, distinguish these validation levels:
+
+1. Verify succeeds: the source compiled.
+2. Upload succeeds and written data is verified: the binary reached the board.
+3. Serial Monitor shows the expected startup messages: the firmware booted.
+4. Physical testing succeeds: the complete prototype behavior is confirmed.
+
+After updating all three controllers, confirm:
+
+- HMI receives CAMERA packets.
+- HMI receives WROOM packets.
+- Stored Users and Admin List survive a complete power cycle.
+- Camera reports the expected number of stored face IDs.
+- Factory Reset displays successful camera synchronization.
+- Deleting a facial user waits for camera synchronization.
+- Badge-only users can be deleted without a camera operation.
+- GM67 stays off outside Badge Identification.
+- A badge scan, facial identification, and ESD test complete normally.
+
+If an upload fails, confirm the selected port and board before retrying. Do not
+erase flash or change the partition scheme as a speculative troubleshooting
+step because that can destroy persistent user or facial-recognition data.

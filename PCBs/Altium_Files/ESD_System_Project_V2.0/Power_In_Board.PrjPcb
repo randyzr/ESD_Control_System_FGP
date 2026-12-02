@@ -1,0 +1,11 @@
+[Design]
+Version=1.0
+AutoSheetNumbering=1
+
+[Document1]
+DocumentPath=Power_In_Board\PIB2_Schematic\Schematic.schdoc
+UniqueId=F812D848-DB45-4E64-B9FB-EB686B42F384
+
+[Document2]
+DocumentPath=Power_In_Board\PIB2p0.pcbdoc
+UniqueId=F054042C-6502-4BA9-9C03-BB4B5CED2B9D
